@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta</title>
+    <meta name="description" content="Cartita">
+    <link rel="stylesheet" href="styles.css?v=20260130">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Rosa inicial -->
+        <div class="rose-container" id="roseContainer">
+            <div class="rose">
+                <!-- Capa externa de pétalos -->
+                <div class="petal-layer outer-layer">
+                    <div class="petal petal-outer petal-1"></div>
+                    <div class="petal petal-outer petal-2"></div>
+                    <div class="petal petal-outer petal-3"></div>
+                    <div class="petal petal-outer petal-4"></div>
+                    <div class="petal petal-outer petal-5"></div>
+                    <div class="petal petal-outer petal-6"></div>
+                    <div class="petal petal-outer petal-7"></div>
+                    <div class="petal petal-outer petal-8"></div>
+                </div>
+
+                <!-- Capa media de pétalos -->
+                <div class="petal-layer middle-layer">
+                    <div class="petal petal-middle petal-1"></div>
+                    <div class="petal petal-middle petal-2"></div>
+                    <div class="petal petal-middle petal-3"></div>
+                    <div class="petal petal-middle petal-4"></div>
+                    <div class="petal petal-middle petal-5"></div>
+                    <div class="petal petal-middle petal-6"></div>
+                </div>
+
+                <!-- Capa interna de pétalos -->
+                <div class="petal-layer inner-layer">
+                    <div class="petal petal-inner petal-1"></div>
+                    <div class="petal petal-inner petal-2"></div>
+                    <div class="petal petal-inner petal-3"></div>
+                    <div class="petal petal-inner petal-4"></div>
+                </div>
+
+                <!-- Centro de la rosa -->
+                <div class="rose-center"></div>
+            </div>
+
+            <p class="hint"></p>
+        </div>
+
+        <!-- Carta que aparece -->
+        <div class="letter-container" id="letterContainer">
+            <div class="letter">
+                <div class="letter-header">
+                    <h1>Para ""</h1>
+                    <div class="hearts">
+                        <span class="heart">❤️</span>
+                        <span class="heart">💕</span>
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+
+                <div class="letter-content">
+                    <p class="saludo">Saludo,</p>
+
+                    <p>Escribir carta a quien se la quieras dar</p>
+
+                    <p></p>
+
+                    <p></p>
+
+                    <p class="despedida">Firma de despedida,<br>
+                        <span class="firma">Autor 💖</span>
+                    </p>
+                </div>
+
+                <div class="letter-footer">
+                    <div class="decorative-line"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

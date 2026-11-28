@@ -1,0 +1,475 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== CONTENEDOR DE LA ROSA ===== */
+.rose-container {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.rose {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+}
+
+.petal-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Estilos base de pétalos */
+.petal {
+    position: absolute;
+    border-radius: 50% 50% 50% 0%;
+}
+
+/* ===== PÉTALOS EXTERNOS (8 pétalos - radio 80px) ===== */
+.petal-outer {
+    width: 80px;
+    height: 100px;
+    background: linear-gradient(135deg,
+            #ff2d55 0%,
+            #c41e3a 30%,
+            #8b1a2e 60%,
+            #a01d3a 100%);
+    box-shadow:
+        inset -5px -5px 15px rgba(0, 0, 0, 0.3),
+        inset 5px 5px 15px rgba(255, 100, 120, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Pétalo 1 - 0° (arriba) */
+.petal-outer.petal-1 {
+    left: calc(50% - 40px);
+    top: calc(50% - 130px);
+    transform: rotate(180deg);
+}
+
+/* Pétalo 2 - 45° */
+.petal-outer.petal-2 {
+    left: calc(50% + 17px);
+    top: calc(50% - 107px);
+    transform: rotate(225deg);
+}
+
+/* Pétalo 3 - 90° (derecha) */
+.petal-outer.petal-3 {
+    left: calc(50% + 40px);
+    top: calc(50% - 50px);
+    transform: rotate(270deg);
+}
+
+/* Pétalo 4 - 135° */
+.petal-outer.petal-4 {
+    left: calc(50% + 17px);
+    top: calc(50% + 7px);
+    transform: rotate(315deg);
+}
+
+/* Pétalo 5 - 180° (abajo) */
+.petal-outer.petal-5 {
+    left: calc(50% - 40px);
+    top: calc(50% + 30px);
+    transform: rotate(0deg);
+}
+
+/* Pétalo 6 - 225° */
+.petal-outer.petal-6 {
+    left: calc(50% - 97px);
+    top: calc(50% + 7px);
+    transform: rotate(45deg);
+}
+
+/* Pétalo 7 - 270° (izquierda) */
+.petal-outer.petal-7 {
+    left: calc(50% - 120px);
+    top: calc(50% - 50px);
+    transform: rotate(90deg);
+}
+
+/* Pétalo 8 - 315° */
+.petal-outer.petal-8 {
+    left: calc(50% - 97px);
+    top: calc(50% - 107px);
+    transform: rotate(135deg);
+}
+
+/* ===== PÉTALOS MEDIOS (6 pétalos - radio 55px) ===== */
+.petal-middle {
+    width: 70px;
+    height: 85px;
+    background: linear-gradient(135deg,
+            #ff4569 0%,
+            #d81b60 35%,
+            #a01d3a 70%,
+            #c41e3a 100%);
+    box-shadow:
+        inset -4px -4px 12px rgba(0, 0, 0, 0.4),
+        inset 4px 4px 12px rgba(255, 120, 140, 0.4),
+        0 3px 10px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+/* Pétalo medio 1 - 30° */
+.petal-middle.petal-1 {
+    left: calc(50% - 8px);
+    top: calc(50% - 97px);
+    transform: rotate(210deg);
+}
+
+/* Pétalo medio 2 - 90° */
+.petal-middle.petal-2 {
+    left: calc(50% + 20px);
+    top: calc(50% - 42px);
+    transform: rotate(270deg);
+}
+
+/* Pétalo medio 3 - 150° */
+.petal-middle.petal-3 {
+    left: calc(50% - 8px);
+    top: calc(50% + 12px);
+    transform: rotate(330deg);
+}
+
+/* Pétalo medio 4 - 210° */
+.petal-middle.petal-4 {
+    left: calc(50% - 82px);
+    top: calc(50% + 12px);
+    transform: rotate(30deg);
+}
+
+/* Pétalo medio 5 - 270° */
+.petal-middle.petal-5 {
+    left: calc(50% - 90px);
+    top: calc(50% - 42px);
+    transform: rotate(90deg);
+}
+
+/* Pétalo medio 6 - 330° */
+.petal-middle.petal-6 {
+    left: calc(50% - 62px);
+    top: calc(50% - 97px);
+    transform: rotate(150deg);
+}
+
+/* ===== PÉTALOS INTERNOS (4 pétalos - radio 30px) ===== */
+.petal-inner {
+    width: 55px;
+    height: 65px;
+    background: linear-gradient(135deg,
+            #ff6987 0%,
+            #ff1744 40%,
+            #c41e3a 80%,
+            #d81b60 100%);
+    box-shadow:
+        inset -3px -3px 10px rgba(0, 0, 0, 0.5),
+        inset 3px 3px 10px rgba(255, 140, 160, 0.5),
+        0 2px 8px rgba(0, 0, 0, 0.4);
+    z-index: 3;
+}
+
+/* Pétalo interno 1 - 0° (arriba) */
+.petal-inner.petal-1 {
+    left: calc(50% - 27px);
+    top: calc(50% - 62px);
+    transform: rotate(180deg);
+}
+
+/* Pétalo interno 2 - 90° (derecha) */
+.petal-inner.petal-2 {
+    left: calc(50% + 3px);
+    top: calc(50% - 32px);
+    transform: rotate(270deg);
+}
+
+/* Pétalo interno 3 - 180° (abajo) */
+.petal-inner.petal-3 {
+    left: calc(50% - 27px);
+    top: calc(50% - 3px);
+    transform: rotate(0deg);
+}
+
+/* Pétalo interno 4 - 270° (izquierda) */
+.petal-inner.petal-4 {
+    left: calc(50% - 58px);
+    top: calc(50% - 32px);
+    transform: rotate(90deg);
+}
+
+/* ===== CENTRO DE LA ROSA ===== */
+.rose-center {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: radial-gradient(circle at 30% 30%,
+            #ff8fa3 0%,
+            #ff4569 20%,
+            #d81b60 50%,
+            #8b1a2e 100%);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        inset -5px -5px 15px rgba(0, 0, 0, 0.6),
+        inset 3px 3px 8px rgba(255, 160, 180, 0.4),
+        0 0 20px rgba(139, 26, 46, 0.5);
+    z-index: 4;
+}
+
+/* ===== TALLO ===== */
+.stem {
+    width: 10px;
+    height: 180px;
+    background: linear-gradient(to right,
+            #2e7d32 0%,
+            #4caf50 30%,
+            #66bb6a 50%,
+            #4caf50 70%,
+            #2e7d32 100%);
+    border-radius: 5px;
+    position: relative;
+    box-shadow:
+        inset -2px 0 5px rgba(0, 0, 0, 0.3),
+        inset 2px 0 5px rgba(139, 195, 74, 0.3),
+        3px 0 10px rgba(0, 0, 0, 0.2);
+    margin: -10px auto 0;
+}
+
+/* ===== HOJAS ===== */
+.leaf {
+    position: absolute;
+    width: 50px;
+    height: 70px;
+    background: linear-gradient(135deg,
+            #8bc34a 0%,
+            #66bb6a 30%,
+            #4caf50 50%,
+            #388e3c 80%,
+            #2e7d32 100%);
+    border-radius: 0 50% 50% 0;
+    transform-origin: left center;
+    box-shadow:
+        inset -3px -3px 8px rgba(0, 0, 0, 0.3),
+        inset 2px 2px 6px rgba(139, 195, 74, 0.3),
+        2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.leaf::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            rgba(139, 195, 74, 0.6) 20%,
+            rgba(139, 195, 74, 0.8) 50%,
+            rgba(139, 195, 74, 0.6) 80%,
+            transparent 100%);
+    transform: translateX(24px) rotate(-20deg);
+}
+
+.leaf-left {
+    top: 40px;
+    left: 0px;
+    transform: rotate(-40deg);
+    transform-origin: right center;
+}
+
+.leaf-right {
+    top: 80px;
+    right: 0px;
+    transform: rotate(40deg) scaleX(-1);
+    transform-origin: left center;
+}
+
+.hint {
+    margin-top: 30px;
+    font-size: 1.3rem;
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Efectos hover */
+.rose-container:hover {
+    transform: scale(1.05);
+}
+
+.rose-container:hover .rose {
+    filter: drop-shadow(0 15px 45px rgba(139, 26, 46, 0.7)) brightness(1.1);
+}
+
+/* ===== CARTA ===== */
+.letter-container {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0) rotateY(90deg);
+    pointer-events: none;
+}
+
+.letter-container.visible {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+    pointer-events: auto;
+}
+
+.letter {
+    background: linear-gradient(to bottom, #fff9f0 0%, #ffe8d6 100%);
+    width: 90vw;
+    max-width: 600px;
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    position: relative;
+}
+
+.letter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 30px,
+            rgba(200, 150, 100, 0.05) 30px,
+            rgba(200, 150, 100, 0.05) 31px);
+    pointer-events: none;
+    border-radius: 15px;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(200, 150, 100, 0.3);
+    padding-bottom: 20px;
+}
+
+.letter-header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #d81b60;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hearts {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.heart {
+    font-size: 1.5rem;
+    display: inline-block;
+}
+
+.letter-content {
+    font-size: 1.25rem;
+    line-height: 2;
+    color: #333;
+    position: relative;
+    z-index: 1;
+}
+
+.saludo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #d81b60;
+    margin-bottom: 20px;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.despedida {
+    margin-top: 40px;
+    font-size: 1.3rem;
+    text-align: right;
+}
+
+.firma {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #d81b60;
+    display: block;
+    margin-top: 10px;
+}
+
+.letter-footer {
+    margin-top: 30px;
+}
+
+.decorative-line {
+    height: 2px;
+    background: linear-gradient(to right,
+            transparent,
+            rgba(200, 150, 100, 0.5) 20%,
+            rgba(200, 150, 100, 0.5) 80%,
+            transparent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .rose {
+        width: 250px;
+        height: 250px;
+    }
+
+    .letter {
+        padding: 30px 25px;
+    }
+
+    .letter-header h1 {
+        font-size: 2.5rem;
+    }
+
+    .letter-content {
+        font-size: 1.1rem;
+    }
+}
